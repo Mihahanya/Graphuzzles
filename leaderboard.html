@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphuzzles</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo-wrapper">
+            <div class="title-container">
+                <span class="app-title">Graphuzzles</span>
+                <span class="title-expanded">Graph Puzzles</span>
+            </div>
+        </div>
+        <div>
+            <a style="margin-right: 0px;" href="leaderboard.html">Leaderboard /</a>
+            <span class="account">Amogus (1000)</span>
+        </div>
+    </div>
+
+    <h3>Amogus #4</h3>
+
+    <table id="problemsTable">
+        <tbody id="problemsTableBody">
+            <!-- Задачи будут добавляться сюда -->
+        </tbody>
+    </table>
+    
+    <div class="loading" id="loadingIndicator">Загрузка задач...</div>
+    
+</body>
+
+<script>
+    // Массив задач
+    const problems = [
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 5 },
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 5 },
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 5 },
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 5 },
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 5 },
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 5 },
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 5 },
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 5 },
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 5 },
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 5 },
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 5 },
+    ];
+
+    // Переменные для управления отображением
+    let currentIndex = 0;
+    const playersPerLoad = 5;
+    let isLoading = false;
+    let allLoaded = false;
+
+    // Функция для добавления задачи в таблицу
+    function addPlayerToTable(player) {
+        const tableBody = document.getElementById('problemsTableBody');
+        const newRow = document.createElement('tr');
+        
+        const problemNumber = player.sequence.join('');
+        
+        newRow.innerHTML = `
+            <th><u>${problemNumber}.</u></th>
+            <th>${player.points} points</th>
+        `;
+    }
+    
+    // Функция для загрузки следующей порции задач
+    function loadMorePlayers() {
+        if (isLoading || allLoaded) return;
+        
+        isLoading = true;
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        loadingIndicator.style.display = 'block';
+        
+        // Имитация задержки загрузки
+        const endIndex = Math.min(currentIndex + playersPerLoad, problems.length);
+        
+        for (let i = currentIndex; i < endIndex; i++) {
+            addPlayerToTable(problems[i]);
+        }
+        
+        currentIndex = endIndex;
+        
+        // Проверяем, все ли задачи загружены
+        if (currentIndex >= problems.length) {
+            allLoaded = true;
+            loadingIndicator.textContent = 'Mihahanya 2025';
+        } else {
+            loadingIndicator.style.display = 'none';
+        }
+        
+        isLoading = false;
+        
+        // После загрузки проверяем, нужно ли загрузить еще
+        checkIfNeedMoreContent();
+    }
+
+    // Проверяем, нужно ли загрузить больше контента
+    function checkIfNeedMoreContent() {
+        if (allLoaded) return;
+        
+        const documentHeight = document.documentElement.scrollHeight;
+        const windowHeight = window.innerHeight;
+        
+        // Если высота контента меньше высоты окна, загружаем еще
+        if (documentHeight <= windowHeight * 1.2) {
+            loadMorePlayers();
+        }
+    }
+
+    // Функция проверки прокрутки
+    function checkScroll() {
+        // Если все задачи уже загружены, выходим
+        if (allLoaded) return;
+        
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+        
+        // Загружаем новые задачи, когда прокрутили 80% страницы
+        if (scrollTop + windowHeight >= documentHeight - 100) {
+            loadMorePlayers();
+        }
+    }
+
+    // Инициализация при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        // Скрываем индикатор загрузки при старте
+        document.getElementById('loadingIndicator').style.display = 'none';
+        
+        // Добавляем обработчик прокрутки
+        window.addEventListener('scroll', checkScroll);
+        
+        // Загружаем первые задачи
+        loadMorePlayers();
+        
+        // Также проверяем высоту после полной загрузки страницы
+        window.addEventListener('load', checkIfNeedMoreContent);
+    });
+</script>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+    }
+
+    .rules-block {
+        width: 70%;
+        margin-inline: 15%;
+        margin-block: 7%;
+    }
+
+    table {
+        width: 80%;
+        margin: 10%;
+        border-collapse: collapse;
+    }
+
+    hr {
+        width: 90%;
+        margin: 5%;
+        border: none;
+        border-top: 1px solid #e1e5e9;
+    }
+
+    table, tbody, tr, th {
+        text-align: left;
+        border: 0;
+        background-color: transparent;
+        font-weight: normal;
+        font-size: 12pt;
+    }
+
+    tr {
+        height: 40px;
+        border-bottom: 1px solid #f0f0f0;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    tr:hover {
+        background-color: #f5f5f5;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+        font-style: italic;
+        display: none;
+    }
+
+    .problem-status {
+        color: #666;
+        font-style: italic;
+    }
+</style>
+
+
+</html>
