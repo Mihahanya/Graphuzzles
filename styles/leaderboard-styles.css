@@ -1,0 +1,107 @@
+
+.player-info {
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+.player-name {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.player-points {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.progress-cell {
+    width: 100%;
+    padding: 8px 12px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background-color: #f0f0f0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #9b47cc, #6f51c2);
+    transition: width 0.3s ease;
+}
+
+#leaderboardTable {
+    width: 70%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin: auto;
+}
+
+#leaderboardTable tr {
+    border-bottom: 1px solid #eee;
+}
+
+#leaderboardTable tr:hover {
+    background-color: #f9f9f9;
+}
+
+.user-stats {
+    text-align: center;
+    border: 1px solid #3415d4;
+    margin: 30px;
+    padding-block: 10px;
+    width: auto;
+}
+
+.line-bar {
+    height: 3px;
+    width: 70%;
+    background-color: #000;
+}
+
+table {
+    width: 80%;
+    margin: 10%;
+    border-collapse: collapse;
+}
+
+hr {
+    width: 90%;
+    margin: 5%;
+    border: none;
+    border-top: 1px solid #e1e5e9;
+}
+
+table, tbody, tr, th {
+    text-align: left;
+    border: 0;
+    background-color: transparent;
+    font-weight: normal;
+    font-size: 12pt;
+}
+
+tr {
+    height: 40px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+}
+
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+    display: none;
+}
+
+.problem-status {
+    color: #666;
+    font-style: italic;
+}
