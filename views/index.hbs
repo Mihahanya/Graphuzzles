@@ -1,0 +1,177 @@
+<site-header></site-header>
+
+<div class="rules-block">
+    <h3>Puzzle Idea</h3>
+    <span>Задача формулируется несколькими цифрами, они -- количество связей вершин графов. примеры решений -- ниже. Вершины замкнутые на себя -- не считаются. Была идея сделать эту головоломку с направленным графом, но как ни удивительно в таком случае сложность просто исчезает.</span>
+    <br><a style="text-align: right;" href="https://github.com/mihahanya/">Mihahanya 2025</a>
+</div>
+
+<hr>
+
+<table id="problemsTable">
+    <tbody id="problemsTableBody">
+    <!-- Задачи будут добавляться сюда -->
+    </tbody>
+</table>
+
+<div class="loading" id="loadingIndicator">Загрузка задач...</div>
+
+<script>
+    // Массив задач
+    // PLUG
+    const allProblems = [
+        { problem: '222', points: 100 },
+        { problem: '1122', points: 150 },
+        { problem: '333', points: 200 },
+        { problem: '2222', points: 120 },
+        { problem: '11112', points: 180 },
+        { problem: '22333', points: 220 },
+        { problem: '444444', points: 300 },
+        { problem: '111333', points: 250 },
+        { problem: '22233', points: 170 },
+        { problem: '223333', points: 280 },
+        { problem: '222', points: 100 },
+        { problem: '1122', points: 150 },
+        { problem: '333', points: 200 },
+        { problem: '2222', points: 120 },
+        { problem: '11112', points: 180 },
+        { problem: '22333', points: 220 },
+        { problem: '444444', points: 300 },
+        { problem: '111333', points: 250 },
+        { problem: '22233', points: 170 },
+        { problem: '223333', points: 280 },
+        { problem: '222', points: 100 },
+        { problem: '1122', points: 150 },
+        { problem: '333', points: 200 },
+        { problem: '2222', points: 120 },
+        { problem: '11112', points: 180 },
+        { problem: '22333', points: 220 },
+        { problem: '444444', points: 300 },
+        { problem: '111333', points: 250 },
+        { problem: '22233', points: 170 },
+        { problem: '223333', points: 280 },
+        { problem: '222', points: 100 },
+        { problem: '1122', points: 150 },
+        { problem: '333', points: 200 },
+        { problem: '2222', points: 120 },
+        { problem: '11112', points: 180 },
+        { problem: '22333', points: 220 },
+        { problem: '444444', points: 300 },
+        { problem: '111333', points: 250 },
+        { problem: '22233', points: 170 },
+        { problem: '223333', points: 280 },
+
+    ];
+
+    // Переменные для управления отображением
+    let currentIndex = 0;
+    const problemsPerLoad = 20;
+    let isLoading = false;
+    let allLoaded = false;
+    const solved = getSolved();
+
+    function getSolved() { // PLUG
+        return ['222', '333', '11112']
+    }
+
+    // Функция для добавления задачи в таблицу
+    function addProblemToTable(problem) {
+        const tableBody = document.getElementById('problemsTableBody');
+        const newRow = document.createElement('tr');
+
+        const problemNumber = problem.problem;
+
+        newRow.innerHTML = `
+            <th><u>Problem ${problemNumber}.</u></th>
+            <th>${problem.points} points</th>
+            <th class="problem-status">${solved.includes(problem.problem) ? 'solved' : 'unsolved'}</th>
+        `;
+
+        // Добавляем обработчик клика для перехода на страницу задачи
+        newRow.addEventListener('click', function() {
+            window.location.href = `solving?task=${problemNumber}`;
+        });
+
+        tableBody.appendChild(newRow);
+    }
+
+    function getProblems(m, n) { // PLUG
+        if (m >= allProblems.length) return []
+
+        return allProblems.slice(m, Math.min(n, allProblems.length))
+    }
+
+    // Функция для загрузки следующей порции задач
+    function loadMoreProblems() {
+        if (isLoading || allLoaded) return;
+
+        isLoading = true;
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        loadingIndicator.style.display = 'block';
+
+        // Имитация задержки загрузки
+        const problems = getProblems(currentIndex, currentIndex + problemsPerLoad)
+
+        if (problems.length > 0) { // TODO
+            for (let i = 0; i < problems.length; i++) {
+                addProblemToTable(problems[i]);
+            }
+
+            currentIndex = currentIndex + problemsPerLoad;
+
+            loadingIndicator.style.display = 'none';
+        } else {
+            // Проверяем, все ли задачи загружены
+            allLoaded = true;
+            loadingIndicator.textContent = 'Mihahanya 2025';
+        }
+
+        isLoading = false;
+
+        // После загрузки проверяем, нужно ли загрузить еще
+        checkIfNeedMoreContent();
+    }
+
+    // Проверяем, нужно ли загрузить больше контента
+    function checkIfNeedMoreContent() {
+        if (allLoaded) return;
+
+        const documentHeight = document.documentElement.scrollHeight;
+        const windowHeight = window.innerHeight;
+
+        // Если высота контента меньше высоты окна, загружаем еще
+        if (documentHeight <= windowHeight * 1.2) {
+            loadMoreProblems();
+        }
+    }
+
+    // Функция проверки прокрутки
+    function checkScroll() {
+        // Если все задачи уже загружены, выходим
+        if (allLoaded) return;
+
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+
+        // Загружаем новые задачи, когда прокрутили 80% страницы
+        if (scrollTop + windowHeight >= documentHeight - 100) {
+            loadMoreProblems();
+        }
+    }
+
+    // Инициализация при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        // Скрываем индикатор загрузки при старте
+        document.getElementById('loadingIndicator').style.display = 'none';
+
+        // Добавляем обработчик прокрутки
+        window.addEventListener('scroll', checkScroll);
+
+        // Загружаем первые задачи
+        loadMoreProblems();
+
+        // Также проверяем высоту после полной загрузки страницы
+        window.addEventListener('load', checkIfNeedMoreContent);
+    });
+</script>

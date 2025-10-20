@@ -1,0 +1,70 @@
+<body>
+
+<site-header></site-header>
+
+<div class="header">
+    <div class="controls">
+        <button class="btn active" id="createBtn">Create/Move</button>
+        <button class="btn" id="connectBtn">Connect</button>
+        <button class="btn" id="deleteBtn">Delete</button>
+        <button class="btn" id="clearBtn">Clear</button>
+        <button class="btn" id="checkBtn">Check</button>
+    </div>
+</div>
+
+<div id="matrix">
+    <h3>Матрица смежности</h3>
+    <div id="matrixTable"></div>
+</div>
+
+<div id="canvas"></div>
+
+<script src="/public/javascripts/constructor.js"></script>
+<script src="/public/javascripts/translations.js"></script>
+<script>
+
+function checkGraphSolution(expectedDegrees, adjacencyMatrix) {
+    const n = expectedDegrees.length;
+    
+    // Быстрая проверка размеров
+    if (adjacencyMatrix.length !== n) return false;
+    
+    // Вычисляем фактические степени
+    const actualDegrees = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) {
+        if (adjacencyMatrix[i].length !== n) return false;
+        for (let j = 0; j < n; j++) {
+            actualDegrees[i] += adjacencyMatrix[i][j];
+        }
+    }
+    
+    // Сравниваем отсортированные последовательности
+    const sortedExpected = [...expectedDegrees].sort();
+    const sortedActual = [...actualDegrees].sort();
+    
+    return JSON.stringify(sortedExpected) === JSON.stringify(sortedActual);
+}
+
+// То, что увидел Эрдёш:
+function isGraphical(degrees) {
+    const n = degrees.length;
+    const deg = [...degrees].sort((a, b) => b - a);
+    
+    let sum = 0;
+    for (let k = 0; k < n; k++) {
+        sum += deg[k];
+        if (sum % 2 !== 0) return false;
+        
+        let rightSum = 0;
+        for (let i = k + 1; i < n; i++) {
+            rightSum += Math.min(deg[i], k + 1);
+        }
+        
+        if (sum > k * (k + 1) + rightSum) {
+            return false;
+        }
+    }
+    return true;
+}
+
+</script>

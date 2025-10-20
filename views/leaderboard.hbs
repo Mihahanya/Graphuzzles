@@ -1,0 +1,69 @@
+<site-header></site-header>
+
+<div class="user-stats">
+    <span id="nickName"></span> <br>
+    <span id="lb-place"></span><br>
+    <span id="top-percent"></span>
+</div>
+
+<table id="leaderboardTable">
+    <tbody id="leaderboardTableBody">
+        <!-- Задачи будут добавляться сюда -->
+    </tbody>
+</table>
+
+<script>
+    // Массив задач
+    const leaderboard = [ // PLUG
+        { name: 'Amogusik', points: 100 },
+        { name: 'shit', points: 55 },
+        { name: 'sucka', points: 15 },
+        { name: '14', points: 10 },
+        { name: 'TOLCHOK', points: 5 },
+    ];
+
+    displayLeaderboard()
+
+    // PLUG
+    const nick = 'Amogusik'
+    const place = 3
+    const top_percent = 33
+    displayUserStat()
+
+    function displayUserStat() {
+        document.getElementById('nickName').innerHTML = nick
+        document.getElementById('lb-place').innerHTML = `#${place} place`
+        document.getElementById('top-percent').innerHTML = `top ${top_percent}% users`
+    }
+
+    function displayLeaderboard() {
+        // Находим максимальное количество очков для относительного сравнения
+        const maxPoints = Math.max(...leaderboard.map(player => player.points));
+        
+        for (let i=0; i < leaderboard.length; i++) {
+            addPlayerToTable(leaderboard[i], maxPoints)
+        }
+    }
+
+    // Функция для добавления задачи в таблицу
+    function addPlayerToTable(player, maxPoints) {
+        const tableBody = document.getElementById('leaderboardTableBody');
+        const newRow = document.createElement('tr');
+        
+        // Вычисляем ширину полоски в процентах
+        const percentage = (player.points / maxPoints) * 100;
+                
+        newRow.innerHTML = `
+            <td class="player-info">
+                <div class="player-name">${player.name}</div>
+                <div class="player-points">${player.points} points</div>
+            </td>
+            <td class="progress-cell">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${percentage}%"></div>
+                </div>
+            </td>
+        `;
+        tableBody.appendChild(newRow);
+    }
+</script>
